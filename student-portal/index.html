@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BCA - Attendance &amp; CIE Marks</title>
+  <style>
+    :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --brand:#1F4E79; --ok:#15803d; --bad:#b91c1c; --bg:#f6f7f9; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family: Arial, Helvetica, sans-serif; color:var(--ink); background:var(--bg); }
+    header { background:var(--brand); color:#fff; padding:18px 16px; }
+    header h1 { margin:0; font-size:20px; }
+    header p { margin:4px 0 0; font-size:13px; opacity:.85; }
+    main { max-width:860px; margin:0 auto; padding:16px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; }
+    form { display:flex; gap:8px; flex-wrap:wrap; }
+    input { flex:1 1 180px; padding:10px 12px; font-size:16px; border:1px solid #cbd5e1; border-radius:8px; }
+    button { padding:10px 18px; font-size:16px; border:0; border-radius:8px; background:var(--brand); color:#fff; cursor:pointer; }
+    button:disabled { opacity:.6; }
+    .err { color:var(--bad); margin-top:10px; }
+    .who { display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; }
+    .who h2 { margin:0; font-size:18px; }
+    .muted { color:var(--muted); font-size:13px; }
+    h3 { margin:0 0 12px; font-size:17px; color:var(--brand); }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:12px; }
+    .stat { border:1px solid var(--line); border-radius:8px; padding:10px; }
+    .stat b { display:block; font-size:22px; }
+    .bar { height:6px; background:var(--line); border-radius:3px; margin-top:6px; overflow:hidden; }
+    .bar i { display:block; height:100%; background:var(--ok); }
+    .low b { color:var(--bad); } .low .bar i { background:var(--bad); }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { text-align:left; padding:7px 6px; border-bottom:1px solid var(--line); }
+    td.num { text-align:right; white-space:nowrap; }
+    tr.final td { font-weight:bold; background:#eef6ee; }
+    .ns { color:var(--bad); font-weight:bold; }
+    details { margin-top:10px; font-size:14px; }
+    summary { cursor:pointer; color:var(--brand); }
+    .chips span { display:inline-block; background:#fde8e8; color:var(--bad); border-radius:12px; padding:2px 8px; margin:3px 3px 0 0; font-size:12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">Attendance &amp; CIE Marks</h1>
+    <p id="faculty"></p>
+  </header>
+  <main>
+    <div class="card">
+      <form id="f">
+        <input id="usn" placeholder="USN, e.g. NU24UCA001" autocomplete="off" required>
+        <input id="pin" type="password" inputmode="numeric" placeholder="PIN" style="display:none">
+        <button id="go">View</button>
+      </form>
+      <div id="err" class="err"></div>
+    </div>
+    <div id="out"></div>
+  </main>
+
+<script>
+  // Apps Script web app URL (Deploy > Manage deployments > Web app URL)
+  var API = 'https://script.google.com/a/macros/nitte.edu.in/s/AKfycbwa3nRqzQ6hkmlSvFN-BJXv07pJxNevfIux9NsBKCQma4Vo4SMjdTCyfSKsCqLFc8rd/exec';
+  var needPin = false;
+
+  function api(params) {
+    var q = Object.keys(params).map(function (k) { return k + '=' + encodeURIComponent(params[k]); }).join('&');
+    return fetch(API + '?' + q).then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.error) throw new Error(d.error);
+      return d;
+    });
+  }
+
+  api({ config: 1 }).then(function (c) {
+    document.getElementById('title').textContent = c.title;
+    document.getElementById('faculty').textContent = 'Faculty: ' + c.faculty;
+    needPin = c.needPin;
+    if (needPin) { var p = document.getElementById('pin'); p.style.display = ''; p.required = true; }
+  }).catch(function () {});
+
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = document.getElementById('go'), err = document.getElementById('err');
+    btn.disabled = true; btn.textContent = 'Loading...'; err.textContent = '';
+    document.getElementById('out').innerHTML = '';
+    api({ usn: document.getElementById('usn').value, pin: document.getElementById('pin').value })
+      .then(function (d) { render(d); })
+      .catch(function (x) { err.textContent = x.message === 'Failed to fetch' ? 'Could not connect. Please try again.' : x.message; })
+      .then(function () { btn.disabled = false; btn.textContent = 'View'; });
+  });
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function pct(s) { var n = parseFloat(String(s).replace('%', '')); return isNaN(n) ? null : n; }
+
+  function stat(label, held, attended, p) {
+    var n = pct(p); if (n === null) return '';
+    return '<div class="stat' + (n < 75 ? ' low' : '') + '"><span class="muted">' + label + '</span><b>' + esc(p) + '</b>' +
+      '<span class="muted">' + esc(attended) + ' of ' + esc(held) + ' classes</span>' +
+      '<div class="bar"><i style="width:' + Math.min(n, 100) + '%"></i></div></div>';
+  }
+
+  // Display names for marks rows (the sheets keep their own column names)
+  function label(item) {
+    var s = String(item).replace(/\s+/g, ' ').trim();
+    if (/^CIE-III/i.test(s)) return 'Task - 1 (Assignment)';
+    if (/^CIE-IV/i.test(s)) return /practical/i.test(s) ? 'Task - 2 (Practical)' : 'Task - 2 (Quiz)';
+    if (/^CIE-V\b/i.test(s)) return 'Attendance Marks';
+    if (/^Practical Test/i.test(s)) return 'Practical Marks';
+    if (/^Record/i.test(s)) return 'Record Marks';
+    return s;
+  }
+
+  function render(d) {
+    var h = '<div class="card who"><h2>' + esc(d.name) + ' &middot; ' + esc(d.usn) + '</h2><span class="muted">As of ' + esc(d.asOf) + '</span></div>';
+    d.subjects.forEach(function (s) {
+      var t = s.theory || {};
+      h += '<div class="card"><h3>' + esc(s.subject) + '</h3><div class="stats">' +
+        stat('Theory attendance', t.held, t.attended, t.pct) + '</div>';
+      var n = pct(t.pct);
+      if (n !== null && n < 75) h += '<p class="ns">Theory attendance below 75% &mdash; please meet the faculty.</p>';
+
+      var m = (s.marks || []).filter(function (x) { return x.score !== '' || x.final; });
+      if (m.length) {
+        h += '<h3 style="margin-top:16px">CIE marks</h3><table><tr><th>Component</th><th style="text-align:right">Marks</th></tr>';
+        m.forEach(function (x) {
+          var sc = x.score === '' ? '&ndash;' : esc(x.score);
+          var cls = /not submitted|^ab$/i.test(x.score) ? ' class="num ns"' : ' class="num"';
+          h += '<tr' + (x.final ? ' class="final"' : '') + '><td>' + esc(label(x.item)) + '</td><td' + cls + '>' + sc +
+            (/^\d+(\.\d+)?$/.test(x.max) && !/not submitted|^ab$/i.test(x.score) ? ' / ' + esc(x.max) : '') + '</td></tr>';
+        });
+        h += '</table>';
+      }
+      h += '</div>';
+    });
+    document.getElementById('out').innerHTML = h;
+  }
+</script>
+</body>
+</html>
