@@ -1,7 +1,10 @@
 // Renders a course page from window.COURSE (defined in each course's index.html).
-// To release a unit: set its status to "released" and add slides:/notes: Google Drive links.
+// To release a unit: set its status to "released", add slides:/notes: Google Drive links, and remove locked: true.
 (function () {
   const C = window.COURSE;
+  // A unit marked locked: true is shown as "Coming up" with no download buttons.
+  // Delete locked: true from the unit in index.html to enable it.
+  C.units = C.units.map(u => u.locked ? { ...u, status: "upcoming", slides: "", notes: "", extra: [] } : u);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const roman = ["", "I", "II", "III", "IV", "V", "VI"];
   const ext = u => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : "";

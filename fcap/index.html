@@ -137,6 +137,7 @@ footer{color:var(--mute);font-size:14px}
       <div class="bar" id="bar"></div>
       <div class="legend">
         <span><i style="background:var(--teal)"></i>Slides or notes released</span>
+        <span><i style="background:var(--card);border:1px dashed var(--rule)"></i>Coming up</span>
         <span>Each cell is one theory hour.</span>
       </div>
     </div>
@@ -172,20 +173,25 @@ footer{color:var(--mute);font-size:14px}
           <a class="btn alt" href="https://drive.google.com/file/d/1yRWjspRv9NNGdqLYaMeXAhl92DyMqK5d/view">Unit I notes (PDF)</a>
         </div>
       </div>
-      <div class="release" style="margin-top:14px">
+      <!-- TO ENABLE UNIT II: change class="later" below to class="release" style="margin-top:14px", and remove the comment markers around its buttons -->
+      <div class="later">
         <h3>Unit II: Developing with Core AWS Services Using Boto3</h3>
         <p>12 hours. S3 buckets and objects, versioning, DynamoDB tables and CRUD, query and scan, invoking Lambda, EC2 lifecycle, retries, pagination, cost awareness, CloudWatch basics.</p>
+<!--
         <div class="btns">
           <a class="btn" href="https://drive.google.com/file/d/1FOJdloIna10XMOho1j2lEXjiSEsObqdy/view">Open Unit II slides (PDF)</a>
           <a class="btn alt" href="https://drive.google.com/file/d/1C6Y-IJA9pIaXz1dx35LEGVXRaKELXNDJ/view">Unit II notes (PDF)</a>
         </div>
+-->
       </div>
       <div class="later">
         <h3>Unit III: Building Secure Cloud-Integrated Applications</h3>
-        <p>6 hours. Modular backends, S3 + DynamoDB integration, secrets management, IAM roles in apps, secure coding, event-driven patterns, async concepts, deployment and a mini project. Notes are out now; slides follow.</p>
+        <p>6 hours. Modular backends, S3 + DynamoDB integration, secrets management, IAM roles in apps, secure coding, event-driven patterns, async concepts, deployment and a mini project.</p>
+<!-- TO ENABLE UNIT III: remove these comment markers
         <div class="btns">
           <a class="btn" style="background:var(--teal);color:#fff" href="https://drive.google.com/file/d/1jLtcKsLa7F6Jo4uL4o6w9nZvOhEB9Xk_/view">Unit III notes (PDF)</a>
         </div>
+-->
       </div>
     </div>
     <ol class="sessions" id="sessions" aria-label="Unit I sessions"></ol>
@@ -286,7 +292,7 @@ print("ARN    :", me["Arn"])</code></pre>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const units=[{id:"u1",name:"Unit I",hours:12,released:12},{id:"u2",name:"Unit II",hours:12,released:12},{id:"u3",name:"Unit III",hours:6,released:6}];
+const units=[{id:"u1",name:"Unit I",hours:12,released:12},{id:"u2",name:"Unit II",hours:12,released:0},{id:"u3",name:"Unit III",hours:6,released:0}];
 const bar=document.getElementById("bar");
 bar.innerHTML=units.map((u,ui)=>{
   const cells=Array.from({length:u.hours},(_,i)=>{const c=i<u.released?"on":"";return `<span class="cell ${c}"></span>`}).join("");
