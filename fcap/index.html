@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FCAP · Foundations of Cloud Application Programming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a course handbook students return to each week
+   IDEA the printed semester course plan pinned on a department notice board
+   PICTURE the 30 theory hours drawn to scale: three unit blocks, Unit I split into 12 session cells
+   COLOUR pale pink ground, ink, teal for released material, claret for what to do next
+   TYPE Libre Franklin 800 + Libre Franklin; JetBrains Mono for code
+   LAYOUT title and facts across the top, the hour strip full width beneath, then units, labs, evaluation; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff6f3,#261c18);--ink:light-dark(#1a1817,#f3e9e5);--mute:light-dark(#5e5450,#b9aaa4);--rule:light-dark(#e8c3b8,#43332d);--teal:light-dark(#0d7680,#4fb8c2);--claret:light-dark(#990f3d,#ff7a9e);--tealbg:light-dark(#d6ecee,#163538);--code:light-dark(#fffaf8,#140f0d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal);text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,52px);text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+h3{font-size:19px}
+p{margin:0 0 12px}
+.sub{color:var(--mute);font-size:17px;margin-top:10px;max-width:62ch}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.facts div{background:var(--bg);padding:10px 12px}
+.facts b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.facts span{font-weight:600;white-space:nowrap}
+nav.scroll{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--rule);background:var(--bg)}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--card);outline:2px solid var(--teal);outline-offset:-2px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+/* hour strip */
+.strip{margin-top:28px}
+.bar{display:flex;height:96px;gap:4px}
+.unit{display:flex;flex-direction:column;border-radius:6px;overflow:hidden}
+.unit .cells{flex:1;display:flex;gap:2px}
+.cell{flex:1;background:var(--tealbg);position:relative}
+.cell.on{background:var(--teal)}
+.cell.next{background:var(--claret)}
+.u2 .cell,.u3 .cell{background:var(--card);border:1px dashed var(--rule)}
+.u2 .cell.on,.u3 .cell.on{background:var(--teal);border:0}
+.unit .lab{font-size:13px;font-weight:600;padding:6px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.when{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.when div{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.when b{display:block;font-size:22px;font-weight:800;white-space:nowrap}
+.when span{color:var(--mute);font-size:14px}
+/* units */
+.units{background:var(--card);border-top:1px solid var(--rule)}
+.ugrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,48px)}
+.release{background:var(--teal);color:#fff;border-radius:10px;padding:20px}
+.release h3{font-size:22px;margin-bottom:8px}
+.release p{color:#e5f4f5}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:8px;background:var(--bg);color:var(--ink);font-weight:700;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.btn.alt{background:transparent;color:#fff;border:1px solid #ffffff88}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.later{margin-top:14px;border:1px dashed var(--rule);border-radius:10px;padding:16px}
+.later h3{font-size:17px}
+.later p{color:var(--mute);font-size:15px;margin:6px 0 0}
+ol.sessions{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+ol.sessions li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule)}
+ol.sessions .n{font-weight:800;font-size:22px;color:var(--teal);font-variant-numeric:tabular-nums}
+ol.sessions h3{font-size:17px}
+ol.sessions p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--claret);margin-top:4px}
+/* labs, outcomes, evaluation */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+ol.labs{margin:0;padding-left:1.6em}
+ol.labs li{padding:6px 0;border-bottom:1px solid var(--rule)}
+ol.labs li::marker{font-weight:800;color:var(--teal)}
+.unitpill{font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
+dl.cos{margin:0}
+dl.cos div{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--rule)}
+dl.cos dt{font-weight:800;color:var(--teal)}
+dl.cos dd{margin:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:800;border-bottom:0}
+.wt{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:10px 0 18px}
+.wt span{display:block}
+/* setup */
+.setup{background:var(--ink);color:var(--bg)}
+.setup h2{color:var(--bg)}
+.setup a{color:var(--bg)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px)}
+.check{list-style:none;margin:0;padding:0}
+.check li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #ffffff22}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--claret);flex:none}
+.check label{cursor:pointer}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;color:#ffffffaa;font-size:14px}
+.codehead button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid #ffffff55;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.codehead button:focus-visible{outline:3px solid var(--claret)}
+pre{overflow-x:auto;margin:0;background:#000000;color:#f3e9e5;border-radius:8px;padding:14px 16px;font:14px/1.55 "JetBrains Mono",ui-monospace,monospace}
+code{overflow-wrap:anywhere;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}
+.refs li{padding:4px 0}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:900px){.top,.ugrid,.two,.sgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.when{grid-template-columns:minmax(0,1fr)}.bar{height:72px}.unit .lab{font-size:13px}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:no-preference){.cell.next{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.55}}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Foundations of Cloud Application Programming</h1>
+        <p class="sub">Course page for BCA Semester IV, Even Semester 2026–27. Python, AWS and Boto3: from a clean project setup to a secure cloud backend. Material is released unit by unit and opens in Google Drive: sign in with your NITTE email ID to view it.</p>
+      </div>
+      <div class="facts" aria-label="Course facts">
+        <div><b>Course code</b><span>25BCACT424</span></div>
+        <div><b>Type</b><span>Minor, Cloud Tech</span></div>
+        <div><b>L-T-P-J</b><span>2-0-2-0</span></div>
+        <div><b>Credits</b><span>3</span></div>
+        <div><b>Hours</b><span>30 theory + 30 lab</span></div>
+        <div><b>CIE + SEE</b><span>50 + 50</span></div>
+        <div><b>Faculty</b><span>Dr. Praveen N</span></div>
+        <div><b>Institute</b><span>NIPE, Mangaluru</span></div>
+      </div>
+    </div>
+
+    <div class="strip" aria-label="Theory hours drawn to scale">
+      <div class="bar" id="bar"></div>
+      <div class="legend">
+        <span><i style="background:var(--teal)"></i>Slides or notes released</span>
+        <span>Each cell is one theory hour.</span>
+      </div>
+    </div>
+
+    <div class="when" aria-label="Weekly class times">
+      <div><b>Mon 2.40–3.30</b><span>Theory</span></div>
+      <div><b>Wed 10.20–11.10</b><span>Theory</span></div>
+      <div><b>Thu 9.30–11.10</b><span>Lab, L03</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="../">Home</a>
+  <a href="#units">Units and slides</a>
+  <a href="#labs">Lab programs</a>
+  <a href="#outcomes">Outcomes</a>
+  <a href="#evaluation">Evaluation</a>
+  <a href="#setup">Setup checklist</a>
+  <a href="#references">References</a>
+  <a href="https://drive.google.com/file/d/1_ZSaNdcd6AR9y0kPMWYooslGOoLqYHb2/view">Syllabus (PDF)</a>
+</nav>
+
+<section class="band units" id="units">
+  <div class="wrap ugrid">
+    <div>
+      <h2>Unit I: Python Foundations for Cloud Programming</h2>
+      <div class="release">
+        <h3>Unit I slides are out</h3>
+        <p>60 slides covering all 12 sessions, with code you can type along with in class.</p>
+        <div class="btns">
+          <a class="btn" href="https://drive.google.com/file/d/1fc_Y95n-Y-3CD1x0SGB5iz0GI2CSPmRA/view">Open Unit I slides (PDF)</a>
+          <a class="btn alt" href="https://drive.google.com/file/d/1yRWjspRv9NNGdqLYaMeXAhl92DyMqK5d/view">Unit I notes (PDF)</a>
+        </div>
+      </div>
+      <div class="release" style="margin-top:14px">
+        <h3>Unit II: Developing with Core AWS Services Using Boto3</h3>
+        <p>12 hours. S3 buckets and objects, versioning, DynamoDB tables and CRUD, query and scan, invoking Lambda, EC2 lifecycle, retries, pagination, cost awareness, CloudWatch basics.</p>
+        <div class="btns">
+          <a class="btn" href="https://drive.google.com/file/d/1FOJdloIna10XMOho1j2lEXjiSEsObqdy/view">Open Unit II slides (PDF)</a>
+          <a class="btn alt" href="https://drive.google.com/file/d/1C6Y-IJA9pIaXz1dx35LEGVXRaKELXNDJ/view">Unit II notes (PDF)</a>
+        </div>
+      </div>
+      <div class="later">
+        <h3>Unit III: Building Secure Cloud-Integrated Applications</h3>
+        <p>6 hours. Modular backends, S3 + DynamoDB integration, secrets management, IAM roles in apps, secure coding, event-driven patterns, async concepts, deployment and a mini project. Notes are out now; slides follow.</p>
+        <div class="btns">
+          <a class="btn" style="background:var(--teal);color:#fff" href="https://drive.google.com/file/d/1jLtcKsLa7F6Jo4uL4o6w9nZvOhEB9Xk_/view">Unit III notes (PDF)</a>
+        </div>
+      </div>
+    </div>
+    <ol class="sessions" id="sessions" aria-label="Unit I sessions"></ol>
+  </div>
+</section>
+
+<section class="band" id="labs">
+  <div class="wrap two">
+    <div>
+      <h2>Lab programs</h2>
+      <p>Thursday lab in L03. Each program uses Boto3 from Python. Unit I gives you the setup, error handling and logging that every lab needs.</p>
+      <ol class="labs" id="labs1"></ol>
+    </div>
+    <div>
+      <h2 style="visibility:hidden" aria-hidden="true">Lab programs</h2>
+      <p class="sub" style="margin-top:0">Lab 10 is the capstone. Choose one system and build it with IAM-based security, error handling, logging and at least two AWS services.</p>
+      <ol class="labs" id="labs2" start="6"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="band units" id="outcomes">
+  <div class="wrap two">
+    <div>
+      <h2>Course outcomes</h2>
+      <p>At the end of the course you will be able to:</p>
+      <dl class="cos" id="cos"></dl>
+    </div>
+    <div id="evaluation">
+      <h2>Evaluation</h2>
+      <p>Half your grade is earned through the semester (CIE), half in the final exam (SEE).</p>
+      <div class="wt" aria-hidden="true">
+        <span style="width:15%;background:var(--teal)"></span>
+        <span style="width:10%;background:color-mix(in srgb,var(--teal) 65%,var(--card))"></span>
+        <span style="width:20%;background:color-mix(in srgb,var(--teal) 40%,var(--card))"></span>
+        <span style="width:5%;background:var(--claret)"></span>
+        <span style="width:50%;background:var(--ink)"></span>
+      </div>
+      <table>
+        <thead><tr><th>Component</th><th>How it is assessed</th><th class="num">Marks</th></tr></thead>
+        <tbody id="evalrows"></tbody>
+        <tfoot><tr><td>Total</td><td></td><td class="num">100</td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band setup" id="setup">
+  <div class="wrap sgrid">
+    <div>
+      <h2>Before the first lab</h2>
+      <p>Tick these off on your own laptop. Your ticks are remembered in this browser only.</p>
+      <div class="btns" style="margin-bottom:16px"><a class="btn" href="https://drive.google.com/file/d/19lI0oiLYBJWoZK9pNEoFH__RIYxOLy6O/view">Lab 1 handout: set up your Python workspace (PDF)</a></div>
+      <ul class="check" id="check"></ul>
+    </div>
+    <div>
+      <div class="codehead"><span>Your first test program, from Session 11</span><button type="button" id="copy">Copy code</button></div>
+<pre id="snippet"><code>import boto3
+
+session = boto3.Session(profile_name="fcap-dev",
+                        region_name="ap-south-1")
+sts = session.client("sts")
+me = sts.get_caller_identity()
+print("Account:", me["Account"])
+print("ARN    :", me["Arn"])</code></pre>
+      <p style="margin-top:12px;color:#ffffffaa;font-size:15px">If this prints your account number, your Python, Boto3 and credentials are all set up correctly. Never paste access keys into code or chat groups.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="references">
+  <div class="wrap two">
+    <div>
+      <h2>Textbook and references</h2>
+      <ol class="refs">
+        <li><b>Textbook:</b> AWS Boto3 official documentation, <a href="https://docs.aws.amazon.com/boto3/latest/">docs.aws.amazon.com/boto3/latest</a></li>
+        <li>Pratik Desai, <i>Python and AWS Cookbook</i>, Packt, 2018.</li>
+        <li>Ben Piper and David Clinton, <i>AWS Certified Developer – Associate (DVA-C02) Study Guide</i>, Sybex, 2023.</li>
+        <li>John Paul Mueller, <i>AWS for Developers For Dummies</i>, Wiley, 2018.</li>
+        <li>David Clinton, <i>AWS Certified Developer Associate Study Guide: Exam DVA-C01</i>, Sybex, 2019.</li>
+        <li>Peter Sbarski, <i>Serverless Architectures on AWS</i>, Manning, 2017.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Useful links</h2>
+      <ul class="refs">
+        <li><a href="https://docs.python.org/3/library/venv.html">Python venv documentation</a></li>
+        <li><a href="https://docs.python.org/3/howto/logging.html">Python logging how-to</a></li>
+        <li><a href="https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html">Install AWS CLI v2</a></li>
+        <li><a href="https://boto3.amazonaws.com/v1/documentation/api/latest/guide/credentials.html">Boto3 credentials guide</a></li>
+        <li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html">IAM security best practices</a></li>
+      </ul>
+      <footer style="margin-top:20px">Syllabus: Regulations and Curriculum, BCA (Hons) 2025.02, Nitte (Deemed to be University).</footer>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const units=[{id:"u1",name:"Unit I",hours:12,released:12},{id:"u2",name:"Unit II",hours:12,released:12},{id:"u3",name:"Unit III",hours:6,released:6}];
+const bar=document.getElementById("bar");
+bar.innerHTML=units.map((u,ui)=>{
+  const cells=Array.from({length:u.hours},(_,i)=>{const c=i<u.released?"on":"";return `<span class="cell ${c}"></span>`}).join("");
+  return `<div class="unit ${u.id}" style="flex:${u.hours}"><div class="cells">${cells}</div><div class="lab">${esc(u.name)} · ${u.hours} h</div></div>`;
+}).join("");
+
+const sessions=[
+ ["Cloud application programming","Console vs CLI vs SDK, why Python, the course toolchain.","Bring Python, VS Code and AWS CLI version screenshots"],
+ ["Virtual environments and pip","venv on Windows and Linux, pip install, requirements.txt, version pinning.",""],
+ ["Modules, imports and project layout","Packages, import styles, PEP 8 ordering, the __main__ guard.",""],
+ ["Working with JSON data","json.load/loads/dump/dumps, datetime and Decimal pitfalls in AWS responses.",""],
+ ["File handling","with open, modes, pathlib, CSV reading, preparing files for S3.","Used in Labs 3 and 5"],
+ ["Exception handling","try/except/else/finally, ClientError vs botocore errors, custom exceptions.",""],
+ ["The logging module","Levels, basicConfig, file handlers, Boto3 debug logging, never logging secrets.","Used in Lab 8"],
+ ["Environment variables and configuration","os.environ, .env with python-dotenv, one settings module.",""],
+ ["HTTP concepts and REST","Methods, status codes, REST constraints, calling an API with requests.","Prepares for Lab 2"],
+ ["Cloud APIs vs SDKs; AWS architecture","SigV4 signing, regions, AZs, core services, shared responsibility.",""],
+ ["Introduction to Boto3","Clients vs resources, sessions, aws configure, credential chain, region and profile.","Run get_caller_identity()"],
+ ["IAM basics and key management","Users, groups, roles, policies, evaluation logic, least privilege, key hygiene.",""]
+];
+document.getElementById("sessions").innerHTML=sessions.map((s,i)=>`<li><span class="n">${String(i+1).padStart(2,"0")}</span><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p>${s[2]?`<span class="tag">${esc(s[2])}</span>`:""}</div></li>`).join("");
+
+const labs=[
+ ["Student form frontend with DynamoDB CRUD via Boto3 (name, USN, department)","II"],
+ ["API Gateway GET/POST/PUT/DELETE with a serverless app storing data in S3","II"],
+ ["Report of all S3 buckets with creation date and region, saved locally for audit","II"],
+ ["DynamoDB table for an e-commerce product catalog with sample records","II"],
+ ["Upload, download and list objects in an S3 bucket","II"],
+ ["Enable S3 versioning and retrieve different versions of an object","II"],
+ ["Integrate S3, DynamoDB and Lambda to process uploads and update records","II–III"],
+ ["Structured logging and retry mechanisms for failed cloud API calls","I–II"],
+ ["Invoke a Lambda function that processes uploaded files and logs the result","II"],
+ ["Real-world backend: secure file storage, student records, or inventory and orders","III"]
+];
+const li=(l)=>`<li>${esc(l[0])} <span class="unitpill">Unit ${esc(l[1])}</span></li>`;
+document.getElementById("labs1").innerHTML=labs.slice(0,5).map(li).join("");
+document.getElementById("labs2").innerHTML=labs.slice(5).map(li).join("");
+
+const cos=[
+ "Explain Python-based cloud programming concepts, AWS architecture, IAM mechanisms and SDK fundamentals required for secure cloud application development.",
+ "Configure and implement programmatic access to AWS services using Boto3 with proper credential and environment management.",
+ "Develop applications integrating Amazon S3 and Amazon DynamoDB through SDK-based CRUD operations.",
+ "Implement compute and serverless service interactions with structured error handling and performance considerations.",
+ "Design and develop a secure, modular cloud-integrated backend application using AWS services."
+];
+document.getElementById("cos").innerHTML=cos.map((c,i)=>`<div><dt>CO${i+1}</dt><dd>${esc(c)}</dd></div>`).join("");
+
+const ev=[
+ ["CIE I and II","Average of two 1-hour mid-semester exams (25 marks each)",15],
+ ["CIE III","Assignments, quiz, case analysis, article review",10],
+ ["CIE IV","Practical exams, viva, record writing, practical tasks",20],
+ ["CIE V","Participative learning: 5 marks at 90% and above, down to 2 at 75–79%",5],
+ ["SEE","3-hour written exam for 100 marks, scaled to 50",50]
+];
+document.getElementById("evalrows").innerHTML=ev.map(e=>`<tr><td><b>${esc(e[0])}</b></td><td>${esc(e[1])}</td><td class="num">${e[2]}</td></tr>`).join("");
+
+const items=["Install Python 3.10 or newer and tick Add to PATH","Install VS Code with the Python extension","Install AWS CLI v2 and run aws --version","Create fcap-lab with a .venv and install boto3","Configure the fcap-dev profile with region ap-south-1","Run the test program and see your account number","Add .venv, .env and .aws to .gitignore"];
+let saved={};try{saved=JSON.parse(localStorage.getItem("fcap-setup")||"{}")}catch(e){saved={}}
+const ul=document.getElementById("check");
+ul.innerHTML=items.map((t,i)=>`<li><input type="checkbox" id="chk${i}" ${saved[i]?"checked":""}><label for="chk${i}">${esc(t)}</label></li>`).join("");
+ul.addEventListener("change",e=>{if(!e.target.id)return;saved[e.target.id.slice(3)]=e.target.checked;try{localStorage.setItem("fcap-setup",JSON.stringify(saved))}catch(err){}});
+
+const btn=document.getElementById("copy");
+btn.addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(document.getElementById("snippet").textContent);btn.textContent="Copied"}
+  catch(e){btn.textContent="Select and copy manually"}
+  setTimeout(()=>{btn.textContent="Copy code"},2000);
+});
+}
+</script>
+</body>
+</html>

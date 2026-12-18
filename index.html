@@ -197,6 +197,15 @@
   .catalog-go .arrow{transition:transform .18s ease;}
   .catalog-card:hover .arrow{transform:translateX(4px);}
 
+  .catalog-group{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:500;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--paper-dim);
+    margin:0 0 18px; display:flex; align-items:center; gap:12px;
+  }
+  .catalog-group::after{content:""; flex:1; height:1px; background:var(--line);}
+  .catalog-group span{font-size:11px; color:var(--ink); background:var(--brass); padding:2px 8px; border-radius:2px;}
+  .catalog + .catalog-group{margin-top:48px;}
+
   /* Contact */
   .contact-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px;}
   .contact-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0;}
@@ -313,6 +322,48 @@
         <p style="max-width:340px; color:var(--paper-dim); font-size:14px;">Each entry links to the full syllabus, lecture material, and lab exercises for that course.</p>
       </div>
 
+      <h3 class="catalog-group">Even Semester 2026–27 <span>Current</span></h3>
+      <div class="catalog">
+
+        <a class="catalog-card" href="https://pnbayar.github.io/nipe/fcap/" target="_blank" rel="noopener">
+          <span class="catalog-hole" aria-hidden="true"></span>
+          <span class="catalog-code">25BCACT424 · Semester IV · Minor</span>
+          <h3 class="catalog-title">Foundations of Cloud Application Programming</h3>
+          <div class="catalog-meta"><span>3 Units</span><span>·</span><span>10 Labs</span><span>·</span><span>Python · AWS · Boto3</span></div>
+          <p class="catalog-desc">Python foundations for the cloud, then S3, DynamoDB, Lambda and EC2 through Boto3 — ending with a secure, modular cloud backend. Unit I slides are out.</p>
+          <span class="catalog-go">Open course <span class="arrow">→</span></span>
+        </a>
+
+        <a class="catalog-card" href="https://pnbayar.github.io/nipe/occ/" target="_blank" rel="noopener">
+          <span class="catalog-hole" aria-hidden="true"></span>
+          <span class="catalog-code">25BCACT214 · Semester II · Minor</span>
+          <h3 class="catalog-title">Overview to Cloud Computing</h3>
+          <div class="catalog-meta"><span>3 Units</span><span>·</span><span>45 Hours</span><span>·</span><span>IaaS · PaaS · SaaS</span></div>
+          <p class="catalog-desc">Computing paradigms, service and deployment models, virtualization, cloud architecture and platforms, real-world use cases, security and future trends.</p>
+          <span class="catalog-go">Open course <span class="arrow">→</span></span>
+        </a>
+
+        <a class="catalog-card" href="https://pnbayar.github.io/nipe/nosql/" target="_blank" rel="noopener">
+          <span class="catalog-hole" aria-hidden="true"></span>
+          <span class="catalog-code">22PCA601 · Semester VI · Integrated</span>
+          <h3 class="catalog-title">NoSQL Databases</h3>
+          <div class="catalog-meta"><span>5 Units</span><span>·</span><span>MongoDB</span><span>·</span><span>Aggregation &amp; Indexes</span></div>
+          <p class="catalog-desc">Why NoSQL, schema design and data modeling, MongoDB CRUD, aggregation pipelines and indexes — aligned with the MongoDB Associate Developer certification.</p>
+          <span class="catalog-go">Open course <span class="arrow">→</span></span>
+        </a>
+
+        <a class="catalog-card" href="https://pnbayar.github.io/nipe/erm/" target="_blank" rel="noopener">
+          <span class="catalog-hole" aria-hidden="true"></span>
+          <span class="catalog-code">22PCA802 · Semester VIII · Core</span>
+          <h3 class="catalog-title">Empirical Research Methods for Computer Scientists</h3>
+          <div class="catalog-meta"><span>5 Units</span><span>·</span><span>60 Hours</span><span>·</span><span>Quantitative · Qualitative</span></div>
+          <p class="catalog-desc">Choosing research methods, experiment design, statistical testing from t-tests to regression, qualitative coding, surveys and case studies.</p>
+          <span class="catalog-go">Open course <span class="arrow">→</span></span>
+        </a>
+
+      </div>
+
+      <h3 class="catalog-group">Earlier Courses</h3>
       <div class="catalog">
 
         <a class="catalog-card" href="https://pnbayar.github.io/SoftwareEng/" target="_blank" rel="noopener">
@@ -420,7 +471,7 @@ development and data management.</p>
 </main>
 
 <footer class="wrap">
-  <span>© 2025 Dr. Praveen N · NIPE, NITTE (Deemed to be University)</span>
+  <span>© 2026 Dr. Praveen N · NIPE, NITTE (Deemed to be University)</span>
   <span>Mangaluru, Karnataka, India</span>
 </footer>
 

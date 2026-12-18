@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERM · Empirical Research Methods for Computer Scientists</title>
+<meta name="description" content="22PCA802 Empirical Research Methods for Computer Scientists: course page with unit-wise material and evaluation. BCA Semester VIII, NIPE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<noscript><p style="padding:24px">This page needs JavaScript. The syllabus is <a href="https://drive.google.com/file/d/10dSAYFNjfaBI_ca2QxZ90NL8jpvEUqxw/view">on Google Drive</a> (NITTE sign-in needed).</p></noscript>
+<script>
+const file = id => "https://drive.google.com/file/d/" + id + "/view?usp=sharing";
+const slides = id => "https://docs.google.com/presentation/d/" + id + "/edit?usp=sharing";
+window.COURSE = {
+  code: "22PCA802", short: "ERM", sem: "BCA Semester VIII",
+  title: "Empirical Research Methods for Computer Scientists",
+  type: "Core course", ltpj: "4-0-0", credits: "4", hours: "60 theory",
+  reg: "Syllabus: BCA (Hons) Regulations 2022",
+  lede: "How computer scientists find things out: choosing a research method, designing experiments, collecting and testing data with statistics, qualitative analysis, surveys and case studies.",
+  times: [["Wed 2.40–3.30", "Theory"], ["Thu 1.50–2.40", "Theory"]],
+  units: [
+    { n: 1, hours: 12, status: "released", slides: "https://drive.google.com/file/d/1QE1ztkwMtm-qdCBOKA4G7h9vyzKKHdwo/view", notes: "https://drive.google.com/file/d/1dAB4tLJr4Jd_01VSIRxJ_ZJqnHcK9SXS/view",
+      title: "Research Methods in Computer Science",
+      topics: "Analytical vs empirical and theoretical vs empirical methods; quantitative, qualitative and mixed methods; surveys, case studies, controlled experiments, ethnography and action research; choosing methods; validity threats.",
+      extra: [["Introduction slides", file("1ieJKqDnkY9RJqKuYKisOe9o7lKFiTChV")]] },
+    { n: 3, hours: 12, status: "released", notes: "https://drive.google.com/file/d/1h9_UBsGgrzUn0JUOCfYVkdPZljDbApdb/view",
+      title: "Data Collection Techniques and Testing",
+      topics: "Analysing quantitative data, descriptive statistics, sampling and sampling distributions, parameter estimation, inference, confidence intervals, hypothesis testing, tests of means and proportions, t-tests, ANOVA, chi-square, correlation and regression, data visualization.",
+      extra: [["Earlier slides", slides("1gKtkdh7bV7Hn96q56SGK1Cv9RKcAXUJr8ADBA1uQTjw")], ["Chi-square, correlation, regression", file("1NTOkyhY0UDry2DlgNL2AIfmNU72R11An")]] },
+    { n: 5, hours: 12, status: "released", notes: "https://drive.google.com/file/d/1bJgPDuIHtPkoS-O5ESz6HfLpHk8btq0i/view",
+      title: "Other Methods",
+      topics: "Survey research, sampling methods and survey designs; mixed methods; single, multi-case and longitudinal case studies; approaches to data collection; action research, pilot studies and benchmarking." }
+  ],
+  resources: [["Syllabus (PDF)", "https://drive.google.com/file/d/10dSAYFNjfaBI_ca2QxZ90NL8jpvEUqxw/view"]],
+  cos: [
+    "Discuss the various empirical research methods for computer science and their applicability.",
+    "Conduct quantitative research on computing research problems.",
+    "Collect and analyse data after conducting experiments and investigations.",
+    "Use qualitative research methods to conduct research.",
+    "Explain data collection techniques and testing."
+  ],
+  evaluation: {
+    rows: [
+      ["CIE I & II", "Average of two 1-hour mid-semester exams (25 marks each)", "25"],
+      ["CIE III", "Assignments, quizzes, case analysis", "10"],
+      ["CIE IV", "Publications, seminar or quiz", "10"],
+      ["CIE V", "Attendance", "5"],
+      ["SEE", "3-hour written exam, one full question from each of the 5 units", "50"]
+    ],
+    note: "Attendance marks: 90% and above earns 5, 85–89% earns 4, 80–84% earns 3, 75–79% earns 2."
+  },
+  textbooks: [
+    "Arvind Kumar, Research Methods in Computer Science, 2017.",
+    "Burak Turhan, O. C. Zeynep Filiz, Ayse Bener, Empirical Research for Software Engineering: A Concise Guide to Theory and Practice, 2016.",
+    "Nicholas Walliman, Research Methods: The Basics, 2017."
+  ],
+  references: [
+    "B. S. Shajitha, Research Methodology in Computer Science: An Introduction, 2018.",
+    "Wayne C. Booth, Gregory G. Colomb, Joseph M. Williams, The Craft of Research, 4th edition, 2016."
+  ]
+};
+</script>
+<script src="../assets/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NoSQL · NoSQL Databases</title>
+<meta name="description" content="22PCA601 NoSQL Databases: MongoDB course page with unit-wise material, practicals and evaluation. BCA Semester VI, NIPE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<noscript><p style="padding:24px">This page needs JavaScript. The syllabus is <a href="https://drive.google.com/file/d/1VPORs-VdG0wcAgFkqr5rCk85ynWrNoDe/view">on Google Drive</a> (NITTE sign-in needed).</p></noscript>
+<script>
+const slides = id => "https://docs.google.com/presentation/d/" + id + "/edit?usp=sharing";
+window.COURSE = {
+  code: "22PCA601", short: "NoSQL", sem: "BCA Semester VI",
+  title: "NoSQL Databases",
+  type: "Integrated course", ltpj: "2-0-2-0", credits: "3", hours: "30 theory + 30 lab",
+  reg: "Syllabus: BCA (Hons) Regulations 2022",
+  lede: "Why NoSQL exists, how to model data for it, and how to work with MongoDB day to day: CRUD, aggregation pipelines and indexes, building towards the MongoDB Associate Developer certification.",
+  times: [["Mon 9.30–11.10", "Lab, L01"], ["Mon 11.20–12.10", "Theory"], ["Tue 10.20–11.10", "Theory"]],
+  units: [
+    { n: 1, hours: 6, status: "released", slides: "https://drive.google.com/file/d/1e3Z8BWaQxHmLgbePx-GZOoZTAd2UMWVz/view", notes: "https://drive.google.com/file/d/1M3TFj2gH1IYxhsAXXpXed1MYuFp_Y2A8/view",
+      title: "Introduction to NoSQL Database",
+      topics: "Value of relational databases, impedance mismatch, application and integration databases, evolution of SQL and NoSQL, introduction to MongoDB, key characteristics and use cases, configuration and best practices.",
+      extra: [["NoSQL intro slides", slides("1jCdOxrqp3WxMRqRmsPjWY2Bq5da-EI59A0M4Cr61JU4")], ["MongoDB intro slides", slides("1x2XVd1yoPrbR4Bk5e_jc7RFaQ6hep1h4LtX5OPoCZig")]] },
+    { n: 2, hours: 6, status: "released", slides: "https://drive.google.com/file/d/1dB_jQ0UrBCDZEkZLHcWlH4MZgPB1mJqS/view", notes: "https://drive.google.com/file/d/1TQw4dPTZK94aexgIHesVce4pEUeTjikp/view",
+      title: "Schema Design and Data Modeling",
+      topics: "Relational vs MongoDB schema design, read-write ratio, data types, modeling for atomic operations, write and read isolation, consistency, one-to-one, one-to-many and many-to-many relationships, modeling for keyword search.",
+      extra: [["Earlier slides", slides("11TrP2ma4p4THfdAjIsGBUc8Zb-5Jg8ne-xcRqYyoaTk")]] },
+    { n: 3, hours: 6, status: "released", notes: "https://drive.google.com/file/d/1dxEDUlD88MysUzIgIpTykQG-_e3_Ri3d/view",
+      title: "MongoDB CRUD Operations – I",
+      topics: "CRUD in the Mongo shell, administration, map-reduce, aggregation framework, securing the shell, inserting and finding documents, comparison operators, querying array elements, logical operators.",
+      extra: [["Earlier slides", slides("1mc7dM7yr6ouU7VCYi8UBcG7PHtQonmiviLaURMVohtk")]] },
+    { n: 4, hours: 6, status: "released", notes: "https://drive.google.com/file/d/12qE2JsJ2Ie0gd4Jx1WjA-HKiRK5RXLo4/view",
+      title: "MongoDB CRUD Operations – II",
+      topics: "Replacing documents, updateOne(), findAndModify(), updateMany(), deleting documents, sorting and limiting results, projections, counting documents.",
+      extra: [["Earlier slides", slides("1j7gm8mxzlS93jFwZH9hB7Ca8W2Wc8Mc5IZNbXgkcX8U")], ["PyMongo slides", slides("1MEIkvEyru-6l0AZ4irPFSgiezaRwsLTze8j9Rm-u6fE")]] },
+    { n: 5, hours: 6, status: "released", notes: "https://drive.google.com/file/d/1HhaWKW-diD46Y-hMy7hJ0nETT7lS6hsz/view",
+      title: "MongoDB Aggregation and Indexes",
+      topics: "Aggregation pipelines with $match, $group, $sort, $limit, $project, $count, $set and $out; single-field, multikey and compound indexes; deleting indexes.",
+      extra: [["Earlier slides", slides("19Z9rQhRhFWXnS8mz1dVdByk3Y6M6S3A4ez_Pu-d7NuE")]] }
+  ],
+  resources: [["Syllabus (PDF)", "https://drive.google.com/file/d/1VPORs-VdG0wcAgFkqr5rCk85ynWrNoDe/view"], ["MongoDB documentation", "https://www.mongodb.com/docs/manual/"], ["MongoDB University", "https://learn.mongodb.com/"]],
+  labs: {
+    title: "Practicals", note: "Monday lab in L01. Exercises follow Units 3 to 5 and the MongoDB Associate Developer exam objectives.",
+    items: [
+      "Set up MongoDB (local or Atlas), connect with mongosh, create databases and collections.",
+      "Insert documents with insertOne() and insertMany(); find them with equality and comparison operators.",
+      "Query array elements and combine conditions with $and, $or, $nor and $not.",
+      "Replace and update documents with replaceOne(), updateOne(), updateMany() and findAndModify(); delete documents.",
+      "Sort, limit, project specific fields and count documents.",
+      "Build aggregation pipelines with $match, $group, $sort and $limit.",
+      "Reshape and store results with $project, $count, $set and $out.",
+      "Create, use and drop single-field, multikey and compound indexes; compare query plans with explain()."
+    ]
+  },
+  cos: [
+    "Understand the difference, usage and need for relational and NoSQL databases, and get introduced to NoSQL databases.",
+    "Comprehend and analyze aggregate and distributed data models.",
+    "Implement MongoDB CRUD operations.",
+    "Apply NoSQL concepts with MongoDB to build a real-world database.",
+    "Apply a programming pathway with MongoDB towards the MongoDB Associate Developer certification."
+  ],
+  evaluation: {
+    rows: [
+      ["Theory CIE", "MSE I & II average (25), assignments or quizzes (10), seminar or quiz (10), attendance (5): 50 marks scaled to 30", "30"],
+      ["Practical CIE", "Practical tests (30) and record, write-up and viva (20): 50 marks scaled to 20", "20"],
+      ["SEE", "3-hour written exam, one full question from each of the 5 units", "50"]
+    ],
+    note: "Practical test marks: write-up 25%, execution 35%, modification and testing 25%, viva 15%. MSE I and II are 1-hour MCQ tests."
+  },
+  textbooks: [
+    "Pramod J. Sadalage, Martin Fowler, NoSQL Distilled, Addison-Wesley, 2013 (Unit 1).",
+    "Alex Giamas, Mastering MongoDB 4.x, Packt, 2019 (Unit 2)."
+  ],
+  references: [
+    "MongoDB official documentation (Units 3, 4 and 5).",
+    "Eric Redmond, Jim R. Wilson, Seven Databases in Seven Weeks, Pragmatic Bookshelf, 2012."
+  ]
+};
+</script>
+<script src="../assets/course.js"></script>
+</body>
+</html>
